@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Aditya Jain | Interactive Portfolio</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            scroll-behavior: smooth;
+        }
+        body {
+            background-color: #f4f7f6;
+            color: #333;
+            line-height: 1.6;
+        }
+        header {
+            background: linear-gradient(135deg, #5e9622 0%, #3399a9 100%);
+            color: #fff;
+            padding: 80px 20px;
+            text-align: center;
+            position: relative;
+        }
+        header h1 {
+            font-size: 3rem;
+            margin-bottom: 10px;
+            letter-spacing: 1px;
+        }
+        header p {
+            font-size: 1.2rem;
+            opacity: 0.9;
+            margin-bottom: 5px;
+        }
+        .container {
+            max-width: 900px;
+            margin: 40px auto;
+            padding: 0 20px;
+        }
+        section {
+            background: #fff;
+            padding: 35px;
+            margin-bottom: 30px;
+            border-radius: 8px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+        }
+        h2 {
+            color: #5a4e13;
+            margin-bottom: 15px;
+            border-bottom: 2px solid #616c7d;
+            padding-bottom: 5px;
+            display: inline-block;
+        }
+        .skills-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(130px, 1fr));
+            gap: 15px;
+            margin-top: 15px;
+        }
+        .skill-card {
+            background: #eef2f7;
+            text-align: center;
+            padding: 12px;
+            border-radius: 6px;
+            font-weight: 600;
+            color: #12938f;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        .skill-card:hover {
+            transform: translateY(-5px);
+            background: #ce7581;
+            color: #fff;
+            box-shadow: 0 5px 15px rgba(206, 117, 129, 0.4);
+        }
+        .timeline {
+            position: relative;
+            margin-top: 20px;
+            padding-left: 20px;
+            border-left: 3px solid #3399a9;
+        }
+        .timeline-item {
+            margin-bottom: 25px;
+            position: relative;
+        }
+        .timeline-item::before {
+            content: '';
+            position: absolute;
+            left: -27px;
+            top: 5px;
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background: #5e9622;
+        }
+        .btn {
+            background: #3399a9;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            font-size: 1rem;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: background 0.2s, transform 0.1s ease;
+            margin-top: 10px;
+        }
+        .btn:hover {
+            background: #5e9622;
+        }
+        #fact-display {
+            font-weight: 600;
+            color: #5a4e13;
+            margin-top: 15px;
+            min-height: 50px;
+        }
+        .filter-buttons {
+            margin-bottom: 15px;
+        }
+        .filter-btn {
+            background: #fff;
+            border: 1px solid #3399a9;
+            color: #3399a9;
+            padding: 6px 12px;
+            margin-right: 5px;
+            border-radius: 4px;
+            cursor: pointer;
+        }
+        .filter-btn.active {
+            background: #3399a9;
+            color: #fff;
+        }
+        .hobby-item {
+            padding: 10px;
+            border-bottom: 1px solid #eee;
+            transition: background 0.2s;
+        }
+        .hobby-item:hover {
+            background: #fdfdfd;
+        }
+        #like-btn {
+            background: #ce7581;
+        }
+        #like-btn:hover {
+            background: #b55c68;
+        }
+        footer {
+            text-align: center;
+            padding: 20px;
+            margin-top: 40px;
+            background: #80c27b;
+            color: #fff;
+            font-size: 0.9rem;
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>Aditya Jain</h1>
+        <p>B.Tech Student | Computer Science & Applications (CS)</p>
+        <p>CSA Section</p>
+        <p>KIET Deemed to be University</p>
+    </header>
+
+    <div class="container">
+        <section id="about">
+            <h2>About Me</h2>
+            <p>Hello! I am <strong>Aditya Jain</strong>, a passionate B.Tech student pursuing my degree at <strong>KIET Deemed to be University</strong> in the <strong>CSA section</strong>. I love exploring new technologies, solving computational problems, and building visually appealing web applications.</p>
+        </section>
+
+        <section id="journey">
+            <h2>My Life & Education Journey</h2>
+            <div class="timeline">
+                <div class="timeline-item">
+                    <h4>Current Status - Higher Education</h4>
+                    <p>Pursuing B.Tech in Computer Science & Applications at KIET Deemed to be University. Actively exploring software principles, interface systems, and engineering design paths.</p>
+                </div>
+                <div class="timeline-item">
+                    <h4>Schooling Years - Ch Chhabil Dass Public School</h4>
+                    <p>Completed foundational education here. Developed a keen core interest in logical reasoning, computational analysis, and basic software problem solving frameworks.</p>
+                </div>
+            </div>
+        </section>
+
+        <section id="skills">
+            <h2>Technical Skills</h2>
+            <p><em>Click on any skill block to see its primary application domain!</em></p>
+            <div class="skills-grid">
+                <div class="skill-card" onclick="showSkill('Python', 'Backend Automation, System Scripts, Data Pipelines')">Python</div>
+                <div class="skill-card" onclick="showSkill('C++', 'Data Structures, Algorithmic Analysis, Competitive Frameworks')">C++</div>
+                <div class="skill-card" onclick="showSkill('HTML', 'Structural Content Generation, Semantic Web Architectures')">HTML</div>
+                <div class="skill-card" onclick="showSkill('CSS', 'Visual Rendering Models, Layout Frameworks, Responsive Systems')">CSS</div>
+                <div class="skill-card" onclick="showSkill('JavaScript', 'Dynamic View Engines, Event Pipelines, Client Orchestration')">JavaScript</div>
+                <div class="skill-card" onclick="showSkill('Canva', 'Visual Mockups, Interface Prototyping, Asset Vector Styling')">Canva</div>
+                <div class="skill-card" onclick="showSkill('GitHub Copilot', 'Generative Programming Assist, Contextual Optimization')">GitHub Copilot</div>
+            </div>
+            <div id="fact-display" style="text-align: center; font-style: italic; margin-top: 15px;">Select a skill node above to expand details.</div>
+        </section>
+
+        <section id="hobbies">
+            <h2>Hobbies & Interests</h2>
+            <p>Toggle through my personal creative domains:</p>
+            <div class="filter-buttons">
+                <button class="filter-btn active" onclick="filterHobbies('all', this)">Show All</button>
+                <button class="filter-btn" onclick="filterHobbies('movies', this)">Movies</button>
+                <button class="filter-btn" onclick="filterHobbies('books', this)">Books</button>
+            </div>
+            <div id="hobbies-list">
+                <div class="hobby-item" data-cat="movies">
+                    <strong>Hollywood Cinematic Universes:</strong> Diving deep into complex structural world-building, multi-layered plot designs, and speculative sci-fi logic.
+                </div>
+                <div class="hobby-item" data-cat="movies">
+                    <strong>Suspense Thrillers:</strong> Evaluating complex plots and tracking character narratives to boost critical analysis skills.
+                </div>
+                <div class="hobby-item" data-cat="books">
+                    <strong>Imaginative Fiction Literature:</strong> Immersing into expansive multi-book world narratives that inspire abstract design thinking.
+                </div>
+                <div class="hobby-item" data-cat="books">
+                    <strong>Complex Narrative Novels:</strong> Exploring intricate alternative timelines and structural story concepts to enrich personal creativity.
+                </div>
+            </div>
+        </section>
+
+        <section id="interactive" style="text-align: center;">
+            <h2>Support This Concept</h2>
+            <p style="margin-bottom: 12px; font-size: 0.95rem;">Leave a quick vote of appreciation below!</p>
+            <button class="btn" id="like-btn" onclick="addLike()">❤️ Like Portfolio (<span id="likes">0</span>)</button>
+        </section>
+    </div>
+
+    <footer>
+        <p>&copy; 2026 Aditya Jain. Built for web engagement.</p>
+    </footer>
+
+    <script>
+        // Skills Section Information Mapping
+        function showSkill(name, domain) {
+            var display = document.getElementById('fact-display');
+            display.innerHTML = "<strong>" + name + " Focus:</strong> " + domain;
+        }
+
+        // Hobbies Interactive Filtering
+        function filterHobbies(category, button) {
+            var items = document.querySelectorAll('.hobby-item');
+            var buttons = document.querySelectorAll('.filter-btn');
+            
+            for (var i = 0; i < buttons.length; i++) {
+                buttons[i].classList.remove('active');
+            }
+            button.classList.add('active');
+
+            for (var j = 0; j < items.length; j++) {
+                var itemCat = items[j].getAttribute('data-cat');
+                if (category === 'all' || itemCat === category) {
